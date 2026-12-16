@@ -1,46 +1,40 @@
-# LoksewaQuest 3D Library
+# LoksewaQuest 3D Avatar Studio
 
-Standalone, mobile-first 3D asset library companion for the LoksewaQuest Android app.
+A standalone, mobile-first avatar creator for the LoksewaQuest ecosystem.
 
-## Implemented
-- Responsive landing page, catalog, search and category filters.
-- Three.js interactive previews with orbit controls and procedural fallback models.
-- Firebase Web Authentication scaffold: email/password and Google popup.
-- Six catalog entries mapped to source asset paths in the Android repository.
-- The Android app, Firestore rules and Supabase backend have not been modified.
+## Current studio features
+- Original procedural stylized male and female characters; no previous avatar assets are required.
+- Live Three.js preview with drag-to-rotate, zoom and auto-rotation.
+- Skin tone, hairstyle, face shape, eye style and accessory controls.
+- Casual, formal and sport outfit presets with color choices.
+- Height and body-build sliders.
+- Save a preset locally on the current device.
+- Export the generated character as a binary GLB file.
+- Firebase email/password and Google sign-in scaffold for the same Firebase project as LoksewaQuest Android.
 
-## Connect the existing Firebase project
-1. Open Firebase Console and select the SAME Firebase project used by LoksewaQuest Android.
-2. Project settings → General → Your apps → Add app → Web. Register a web app named LoksewaQuest 3D Library.
-3. Copy its web config into src/firebase-config.js.
-4. Authentication → Settings → Authorized domains: add pgdonvk18.github.io (or your custom domain).
-5. Ensure Email/Password and Google providers are enabled if you want those login methods.
+## Firebase account connection
+1. Select the SAME Firebase project used by the LoksewaQuest Android app.
+2. Project settings → General → Your apps → Add app → Web.
+3. Register the website and copy the web config into src/firebase-config.js.
+4. Authentication → Settings → Authorized domains: add pgdonvk18.github.io (or your chosen custom domain).
+5. Ensure the sign-in providers needed by the website are enabled.
 
-Do not create a second Firebase project. Same Firebase project means same Firebase user identity and UID. Browser sign-in is a separate session from the Android app's local session; it does not automatically share the active login state.
+Same Firebase project means the same Firebase identity and UID. Browser login does not automatically share the Android app's local signed-in session. Do not create a second Firebase project. Never place service-account JSON, private keys or Supabase service-role keys in frontend code.
 
-Never put service-account JSON, private keys or Supabase service-role keys in frontend files. Firebase web config is public client configuration, not an admin credential.
+## Publish
+GitHub repository Settings → Pages → Build and deployment → GitHub Actions. The workflow in .github/workflows/pages.yml deploys the root website on pushes to main.
 
-## Publish with GitHub Pages
-Repository Settings → Pages → Deploy from a branch → main → / (root) → Save.
-Expected URL: https://pgdonvk18.github.io/loksewa-3d-library/
+Website URL: https://pgdonvk18.github.io/loksewa-3d-library/
 
-## Transfer the real GLB assets
-The Android source references:
-- app/src/main/assets/avatars/male_avatar.glb
-- app/src/main/assets/avatars/female_avatar.glb
-- app/src/main/assets/avatars/male2_avatar.glb
-- app/src/main/assets/rooms/luxury_university_library/SmallLuxuryUniversityLibrary_Runtime.glb
+## Important current limitations
+- Saved avatar presets currently use browser local storage, so they remain on the device/browser where they were created. Cloud sync is not connected yet.
+- GLB export is a first-pass procedural mesh export. It is not yet a production character rig and does not include skeletal animation.
+- The current body meshes are stylized primitives assembled procedurally. The next quality stage is custom topology, improved facial features, rigging, clothing fit and animation.
+- No old avatar files are needed or referenced by the new studio.
 
-Copy them into this repository:
-- assets/avatars/male_avatar.glb
-- assets/avatars/female_avatar.glb
-- assets/avatars/male2_avatar.glb
-- assets/environments/SmallLuxuryUniversityLibrary_Runtime.glb
-
-The viewer already points to these locations and shows procedural models until the real files are present. For large binaries, use Git LFS where appropriate.
-
-## Next stages
-1. Transfer and validate the actual GLB files and thumbnails.
-2. Add saved collections using a reviewed Firestore schema with Firebase UID ownership and restrictive security rules.
-3. Add download permissions and metadata.
-4. Connect Supabase only for server-authoritative features that need the existing coin/library economy. Never expose server secrets in browser code.
+## Planned next stages
+1. Improve character mesh quality and add more facial/body customization.
+2. Add skeletal rigging, idle/walk animations and pose presets.
+3. Connect saved avatars to Firestore with per-user ownership rules.
+4. Add downloadable outfits, accessories and community asset packs.
+5. Add an avatar import/preview flow to the LoksewaQuest app if desired.
