@@ -1,5 +1,6 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 import {OrbitControls} from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
+import {GLTFLoader} from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js";
 import {getApp,getApps,initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import {getFirestore,collection,doc,onSnapshot,query,where,runTransaction,serverTimestamp,updateDoc,getDocs} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
@@ -11,7 +12,7 @@ const SUPABASE_URL="https://edyirdedkiarguvurpxq.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkeWlyZGVka2lhcmd1dnVycHhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkwMTg2NjIsImV4cCI6MjEwNDU5NDY2Mn0.yhNn3YKmFSkxRdefk2F22qxTFhuKS90NH5fa3zzKSaY";
 const api=async(table,params={})=>{const u=new URL(SUPABASE_URL+"/rest/v1/"+table);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);const r=await fetch(u,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY}});if(!r.ok)throw new Error("Study content request failed ("+r.status+"): "+(await r.text()).slice(0,180));return r.json()};
 const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let currentUser=null,hasLibraryPresence=false,activeSeats=[],roomId="kharidar_hall",selectedDesk=-1,localSeated=false,roomObjects=[],deskMeshes=[],avatar,scene,camera,renderer,controls,raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+let currentUser=null,hasLibraryPresence=false,activeSeats=[],roomId="kharidar_hall",selectedDesk=-1,localSeated=false,roomObjects=[],deskMeshes=[],avatar,scene,camera,renderer,controls,raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),roomModel=null;
 const rooms={kharidar_hall:{name:"Kharidar Hall",subtitle:"Kharidar Paper I & II · 15 focused cubicles",caption:"KHARIDAR · 15 FOCUSED CUBICLES"},luxury_university_library:{name:"University Library",subtitle:"Quiet walnut reading hall · 15 study seats",caption:"UNIVERSITY LIBRARY · 15 STUDY SEATS"}};
 const hallColors=[0x9b5f38,0x7b4930,0xb17a4b,0x37566a,0x657a5c,0x9a7545,0x6c475b,0x526078];
 const mat=(color,roughness=.78,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
@@ -47,7 +48,28 @@ function buildRoom(){
  return root;
 }
 function makeAvatar(color=0x4779a7){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.62,4,8),mat(color));body.position.y=.8;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),mat(0xc58e68));head.position.y=1.36;g.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.205,16,8,0,Math.PI*2,0,Math.PI*.55),mat(0x30251f));hair.position.y=1.44;g.add(hair);for(const x of [-.09,.09]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.018,8,6),mat(0x171717));eye.position.set(x,1.37,.18);g.add(eye)}return g}
-function init3D(){const el=$("library-canvas");scene=new THREE.Scene();scene.background=new THREE.Color(0x1d2b35);scene.fog=new THREE.Fog(0x1d2b35,15,28);camera=new THREE.PerspectiveCamera(48,1,.1,80);camera.position.set(10,9,13);renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;el.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0xffe8c9,0x35404a,2));const sun=new THREE.DirectionalLight(0xffe2bd,2.4);sun.position.set(-5,10,6);scene.add(sun);scene.add(new THREE.AmbientLight(0xffffff,.35));buildRoom();avatar=makeAvatar();avatar.position.set(0,0,4.2);scene.add(avatar);controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.65,0);controls.enableDamping=true;controls.maxPolarAngle=1.42;controls.minDistance=7;controls.maxDistance=24;controls.minAzimuthAngle=-Math.PI*.85;controls.maxAzimuthAngle=Math.PI*.85;
+async function loadOriginalRoom(){
+ const loader=new GLTFLoader();
+ const parts=Array.from({length:7},(_,i)=>String(i+1).padStart(2,"0"));
+ const encoded=(await Promise.all(parts.map(async p=>{const r=await fetch("./assets/environments/library-room-"+p+".b64");if(!r.ok)throw new Error("Room asset part "+p+" failed: "+r.status);return r.text()}))).join("").replace(/\\s/g,"");
+ const raw=atob(encoded),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ const gltf=await loader.parseAsync(bytes.buffer,"./assets/environments/");
+ roomModel=gltf.scene;roomModel.name="LoksewaQuest Original University Library";
+ roomModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide}}});
+ scene.add(roomModel);
+}
+function loadAvatarModel(kind="male"){
+ const loader=new GLTFLoader(),path=kind==="female"?"./assets/avatars/female.glb":"./assets/avatars/male.glb";
+ loader.load(path,gltf=>{
+  while(avatar.children.length)avatar.remove(avatar.children[0]);
+  const model=gltf.scene;const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());
+  const scale=1.68/(size.y||1);model.scale.setScalar(scale);
+  const scaledBounds=new THREE.Box3().setFromObject(model);model.position.y-=scaledBounds.min.y;
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide}}});
+  avatar.add(model);avatar.userData.avatarKind=kind;
+ },undefined,error=>console.warn("Original LoksewaQuest avatar could not load",error));
+}
+function init3D(){const el=$("library-canvas");scene=new THREE.Scene();scene.background=new THREE.Color(0x1d2b35);scene.fog=new THREE.Fog(0x1d2b35,15,28);camera=new THREE.PerspectiveCamera(48,1,.1,80);camera.position.set(10,9,13);renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;el.append(renderer.domElement);scene.add(new THREE.HemisphereLight(0xffe8c9,0x35404a,2));const sun=new THREE.DirectionalLight(0xffe2bd,2.4);sun.position.set(-5,10,6);scene.add(sun);scene.add(new THREE.AmbientLight(0xffffff,.35));loadOriginalRoom().catch(error=>{console.error("Original library model failed; using lightweight fallback",error);buildRoom()});avatar=new THREE.Group();avatar.position.set(0,0,4.2);scene.add(avatar);loadAvatarModel("male");controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.65,0);controls.enableDamping=true;controls.maxPolarAngle=1.42;controls.minDistance=7;controls.maxDistance=24;controls.minAzimuthAngle=-Math.PI*.85;controls.maxAzimuthAngle=Math.PI*.85;
  const resize=()=>{const w=el.clientWidth||600,h=el.clientHeight||460;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};new ResizeObserver(resize).observe(el);resize();
  renderer.domElement.addEventListener("pointerdown",e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(deskMeshes,true);if(hits.length){let o=hits[0].object;while(o&&!Number.isInteger(o.userData.deskIndex))o=o.parent;if(o)selectDesk(o.userData.deskIndex)}});
  function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
