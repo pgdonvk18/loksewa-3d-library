@@ -1,40 +1,60 @@
-# LoksewaQuest 3D Avatar Studio
+# LoksewaQuest Virtual Study Library (Web)
 
-A standalone, mobile-first avatar creator for the LoksewaQuest ecosystem.
+A browser companion to the existing LoksewaQuest Android app. The website is being built to mirror the app's **Virtual Library + Study Hub**, while preserving the existing Avatar Studio at `/avatar.html`.
 
-## Current studio features
-- Original procedural stylized male and female characters; no previous avatar assets are required.
-- Live Three.js preview with drag-to-rotate, zoom and auto-rotation.
-- Skin tone, hairstyle, face shape, eye style and accessory controls.
-- Casual, formal and sport outfit presets with color choices.
-- Height and body-build sliders.
-- Save a preset locally on the current device.
-- Export the generated character as a binary GLB file.
-- Firebase email/password and Google sign-in scaffold for the same Firebase project as LoksewaQuest Android.
+## Current web implementation
 
-## Firebase account connection
-1. Select the SAME Firebase project used by the LoksewaQuest Android app.
-2. Project settings → General → Your apps → Add app → Web.
-3. Register the website and copy the web config into src/firebase-config.js.
-4. Authentication → Settings → Authorized domains: add pgdonvk18.github.io (or your chosen custom domain).
-5. Ensure the sign-in providers needed by the website are enabled.
+### Virtual Library
+- Browser-rendered Three.js study hall with 15 desk/cubicle positions, bookshelves, windows, desk lamps and warm lighting.
+- Two hall choices matching the current Android `LibraryCatalog`: `kharidar_hall` and `luxury_university_library`.
+- Orbit camera, zoom and touch-friendly directional camera controls.
+- Desk selection UI and occupancy display.
+- Firebase Authentication uses the same Firebase project as the Android app.
+- Read-only live presence from the existing Firestore `library_seats` collection (active seats only).
 
-Same Firebase project means the same Firebase identity and UID. Browser login does not automatically share the Android app's local signed-in session. Do not create a second Firebase project. Never place service-account JSON, private keys or Supabase service-role keys in frontend code.
+### Study Hub
+- Loads the same Supabase tables as Android: `study_exams`, `study_papers`, `study_sections`, `study_topics`, and `study_questions`.
+- Exam → Paper → Section → Topic navigation.
+- Search, local saved-topic filter, topic reader, important points, related study questions.
+- Reader font sizing, sepia mode, and previous/next topic navigation.
+- The reader sanitizes HTML notes before displaying them.
 
-## Publish
-GitHub repository Settings → Pages → Build and deployment → GitHub Actions. The workflow in .github/workflows/pages.yml deploys the root website on pushes to main.
+### Existing Avatar Studio
+- Preserved at `/avatar.html`; the previous procedural Three.js avatar creator and GLB export remain available.
 
-Website URL: https://pgdonvk18.github.io/loksewa-3d-library/
+## Existing backend connections
 
-## Important current limitations
-- Saved avatar presets currently use browser local storage, so they remain on the device/browser where they were created. Cloud sync is not connected yet.
-- GLB export is a first-pass procedural mesh export. It is not yet a production character rig and does not include skeletal animation.
-- The current body meshes are stylized primitives assembled procedurally. The next quality stage is custom topology, improved facial features, rigging, clothing fit and animation.
-- No old avatar files are needed or referenced by the new studio.
+- Firebase project: `loksewaquest-227b6` (same Firebase project as the Android app).
+- Firestore presence collection: `library_seats` (read-only from this first web milestone).
+- Supabase project: `edyirdedkiarguvurpxq`.
+- Study content is fetched using the project's public Supabase anon key. This key is intended for browser use and must be protected by the project's existing RLS policies.
+- No service-account credentials, private keys, or Supabase service-role keys are included.
 
-## Planned next stages
-1. Improve character mesh quality and add more facial/body customization.
-2. Add skeletal rigging, idle/walk animations and pose presets.
-3. Connect saved avatars to Firestore with per-user ownership rules.
-4. Add downloadable outfits, accessories and community asset packs.
-5. Add an avatar import/preview flow to the LoksewaQuest app if desired.
+## Important integration status
+
+This is the first browser implementation milestone, **not yet a complete parity release**.
+
+Not yet connected:
+- Atomic Firestore desk claiming, movement/heartbeat writes, stand-up and disconnect cleanup.
+- Full remote avatar rendering and 12-state animation blending.
+- Friends, room overflow, chat/invites, cheers/emotes and social leaderboards.
+- Server-verified Pomodoro start/completion, XP/coin awards, daily missions, achievements, furniture shop and inventory.
+- Cloud-synced bookmarks, completed-topic progress and reading position.
+- The Android app's bundled Kharidar fallback syllabus catalog (web currently loads remote Supabase content).
+- Background audio, notification handling and mobile app lifecycle behaviours.
+
+The focus timer currently runs locally in the browser and **does not award XP or coins**. The desk selection is a preview only and does not claim a Firestore seat yet. These controls must not be treated as synchronized app actions until the next integration stage is completed.
+
+## Firebase setup
+1. Enable the same sign-in providers already used by LoksewaQuest.
+2. Add the deployed website domain under Firebase Authentication → Settings → Authorized domains.
+3. Keep Firestore rules as the source of access control. Do not weaken rules for the website.
+
+## Deploy
+The repository includes a Vercel configuration and GitHub Pages workflow. Deploy from the repository root with no build command; the website is static ES modules.
+
+- Main website: `/`
+- Avatar Studio: `/avatar.html`
+
+## Mobile support
+The layout is responsive for Android phones. The 3D hall uses orbit/zoom gestures and on-screen directional controls. For low-end devices, a later graphics-quality selector should reduce pixel ratio, lighting and scene complexity.
