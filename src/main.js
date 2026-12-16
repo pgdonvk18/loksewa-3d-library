@@ -16,7 +16,7 @@ function buildAvatar(){
  const skin=material(state.skin),hair=material(0x30232b),cloth=material(state.cloth),pants=material(0x344158),shoe=material(0x20283a),white=material(0xf7f2e9),iris=material(0x342a28),dark=material(0x171a24),gold=material(0xe4bd78,.35,.2);
  const build=state.build/100;root.scale.set(1,state.height/100,1);
  for(const side of [-1,1]){const x=side*.17*build;limb(root,pants,[x,-.72,0],.13*build,.63);ball(root,shoe,[x,-1.08,.045],[.16,.09,.25])}
- const torsoWidth=(state.gender==="female"?.35:.39)*build,shoulder=(state.gender==="female"?.42:.48)*build;
+ const torsoWidth=(state.gender==="female" ? 0.35 : 0.39)*build,shoulder=(state.gender==="female" ? 0.42 : 0.48)*build;
  limb(root,cloth,[0,-.03,0],torsoWidth,.58);ball(root,cloth,[0,.24,0],[shoulder,.17,.22]);limb(root,skin,[0,.39,0],.105,.12);
  for(const side of [-1,1]){const x=side*(shoulder+.1);limb(root,cloth,[x,.03,0],.105*build,.38,[0,0,side*.12]);ball(root,skin,[x+side*.025,-.27,.015],[.085,.095,.085])}
  if(state.outfit==="formal"){add(root,new THREE.ConeGeometry(.09,.19,4),white,[0,.17,.205],[1,1,1],[Math.PI,0,Math.PI/4]);add(root,new THREE.BoxGeometry(.045,.19,.025),gold,[0,.02,.226])}
@@ -25,7 +25,7 @@ function buildAvatar(){
  ball(root,skin,[0,.72,0],headScale);
  for(const side of [-1,1])ball(root,skin,[side*.25,.72,0],[.055,.085,.05]);
  ball(root,skin,[0,.68,.238],[.045,.07,.045]);
- for(const side of [-1,1]){ball(root,white,[side*.095,.77,.218],[.064,.045,.025]);ball(root,iris,[side*.095,.77,.241],[state.eyes==="bold"?.027:.021,.03,.012]);ball(root,dark,[side*.095,.77,.251],[.011,.016,.008]);limb(root,hair,[side*.095,.835,.212],.018,.07,[0,0,side*.08])}
+ for(const side of [-1,1]){ball(root,white,[side*.095,.77,.218],[.064,.045,.025]);ball(root,iris,[side*.095,.77,.241],[state.eyes==="bold" ? 0.027 : 0.021,.03,.012]);ball(root,dark,[side*.095,.77,.251],[.011,.016,.008]);limb(root,hair,[side*.095,.835,.212],.018,.07,[0,0,side*.08])}
  add(root,new THREE.TorusGeometry(.045,.008,6,16,Math.PI),material(0x8e514c),[0,.61,.235],[1,.55,1],[0,0,Math.PI]);
  if(state.hair!=="none"){
   if(state.hair==="long"){ball(root,hair,[0,.79,-.035],[.27,.31,.25]);for(const side of [-1,1])limb(root,hair,[side*.235,.48,-.005],.055,.43)}
