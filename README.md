@@ -25,7 +25,7 @@ A browser companion to the existing LoksewaQuest Android app. The website is bei
 ## Existing backend connections
 
 - Firebase project: `loksewaquest-227b6` (same Firebase project as the Android app).
-- Firestore presence collection: `library_seats` (read-only from this first web milestone).
+- Firestore presence collection: `library_seats` (live reads plus the signed-in user's seat claim, stand-up, position updates and heartbeat).
 - Supabase project: `edyirdedkiarguvurpxq`.
 - Study content is fetched using the project's public Supabase anon key. This key is intended for browser use and must be protected by the project's existing RLS policies.
 - No service-account credentials, private keys, or Supabase service-role keys are included.
@@ -43,7 +43,7 @@ Not yet connected:
 - The Android app's bundled Kharidar fallback syllabus catalog (web currently loads remote Supabase content).
 - Background audio, notification handling and mobile app lifecycle behaviours.
 
-The focus timer currently runs locally in the browser and **does not award XP or coins**. The desk selection is a preview only and does not claim a Firestore seat yet. These controls must not be treated as synchronized app actions until the next integration stage is completed.
+The focus timer runs in the browser tab and submits completed sessions to the existing `coin-system` Edge Function. The server checks elapsed time, duplicate session keys and daily reward limits before awarding coins and Rank Points. Keep the browser tab open for the full session; background timer recovery is not implemented.
 
 ## Firebase setup
 1. Enable the same sign-in providers already used by LoksewaQuest.
