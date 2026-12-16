@@ -29,5 +29,20 @@
 <footer><a class="brand" href="./"><b>LQ</b><span>LoksewaQuest<small>VIRTUAL STUDY LIBRARY</small></span></a><span>© <span id="year"></span> LoksewaQuest</span><a href="#virtual-library">Back to library ↑</a></footer>
 <dialog id="auth-dialog"><form method="dialog" class="close"><button>×</button></form><div class="eyebrow">LOKSEWAQUEST ACCOUNT</div><h2>Welcome back.</h2><p>Use the same account you use in the LoksewaQuest app.</p><div id="auth-error" class="error hidden"></div><label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label><button id="email-login" class="primary full">Sign in</button><button id="email-register" class="outline full">Create account</button><button id="google-login" class="google full">Continue with Google</button><small>Firebase handles authentication. This site never stores your password.</small></dialog>
 <dialog id="reader-dialog" class="reader-dialog"><div class="reader-top"><div><div class="eyebrow">LOKSEWAQUEST STUDY READER</div><h2 id="reader-title">Topic title</h2></div><button id="reader-close" class="reader-close">×</button></div><div class="reader-tools"><button id="font-down">A−</button><button id="font-up">A+</button><button id="sepia-toggle">☼ Reading mode</button><button id="reader-bookmark">♡ Save</button></div><div id="reader-content" class="reader-content"></div><div class="reader-bottom"><button id="reader-prev" class="outline">← Previous</button><span id="reader-position">1 / 1</span><button id="reader-next" class="primary">Next →</button></div></dialog>
+<script>
+/* Keep the sign-in dialog reachable even if the 3D/library module fails to start. */
+(function(){
+ const open=document.getElementById("login-open"), dialog=document.getElementById("auth-dialog");
+ if(open&&dialog) open.addEventListener("click",function(){if(!dialog.open)dialog.showModal()});
+ window.addEventListener("error",function(event){
+   console.error("LoksewaQuest startup error:",event.error||event.message);
+   const view=document.getElementById("library-canvas");
+   if(view&&!view.querySelector("canvas")){
+     view.innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#f4e8d5;font:14px system-ui;background:radial-gradient(ellipse at center,#52675c,#1d2b35)"><div><b style="display:block;font-size:18px;margin-bottom:8px">3D preview could not start</b><span>Refresh the page. If this message remains, the browser could not load a required library module.</span></div></div>';
+   }
+ });
+ window.addEventListener("unhandledrejection",function(event){console.error("LoksewaQuest async startup error:",event.reason)});
+})();
+</script>
 <script type="module" src="./src/library.js"></script>
 </body></html>
