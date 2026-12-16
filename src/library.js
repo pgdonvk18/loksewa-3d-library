@@ -80,7 +80,54 @@ function seatIsFresh(s){const hb=s.lastHeartbeatAt?.toMillis?.()||s.updatedAt?.t
 function renderDeskGrid(){const root=$("desk-grid");root.innerHTML="";for(let i=0;i<15;i++){const occupied=activeSeats.some(s=>s.roomId===roomId&&s.seatIndex===i&&s.userId!==currentUser?.uid&&seatIsFresh(s));const b=document.createElement("button");b.className="desk-chip"+(occupied?" occupied":"")+(selectedDesk===i?" selected":"");b.disabled=occupied;b.innerHTML="<b>"+String(i+1).padStart(2,"0")+"</b><small>"+(occupied?"In use":"Available")+"</small>";b.onclick=()=>selectDesk(i);root.append(b)}}
 function renderPresence(){const list=activeSeats.filter(s=>s.roomId===roomId&&seatIsFresh(s));$("occupied-count").textContent=list.length;$("presence-label").textContent=currentUser?"Live · "+activeSeats.length+" active":"Sign in for live presence";const el=$("presence-list");el.innerHTML="";if(!currentUser){el.textContent="Sign in to view live students.";return}if(!list.length){el.textContent="You can be the first aspirant in this hall.";return}for(const s of list.slice(0,8)){const row=document.createElement("div");row.className="presence-person";const dot=document.createElement("i");const name=document.createElement("span");name.textContent=s.displayName||"Aspirant";const status=document.createElement("small");status.textContent=s.seatIndex>=0?"Desk "+(s.seatIndex+1):"Exploring";row.append(dot,name,status);el.append(row)}}
 document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>setRoom(b.dataset.room)));
-$("sit-button").onclick=async()=>{if(!currentUser){$("login-open").click();return}if(selectedDesk<0)return;const btn=$("sit-button");btn.disabled=true;btn.textContent="Checking desk availability…";try{const uid=currentUser.uid,myRef=doc(db,"library_seats",uid),claimMs=Date.now(),row=Math.floor(selectedDesk/5),col=selectedDesk%5,deskX=(col-2)*2.25,deskZ=(row-1)*2.35+.83,activeSnap=await getDocs(query(collection(db,"library_seats"),where("active","==",true))),peerRefs=activeSnap.docs.filter(d=>d.id!==uid&&d.data().roomId===roomId).slice(0,40).map(d=>d.ref);await runTransaction(db,async tx=>{const mine=await tx.get(myRef);for(const peerRef of peerRefs){const peer=await tx.get(peerRef);if(!peer.exists())continue;const p=peer.data();if(p.roomId!==roomId||p.seatIndex<0)continue;const hb=p.lastHeartbeatAt?.toMillis?.()||p.updatedAt?.toMillis?.()||0;const fresh=claimMs-hb<((p.status==="focusing"||p.status==="break")?120000:90000);if(fresh&&p.seatIndex===selectedDesk)throw new Error("Desk #"+(selectedDesk+1)+" is already occupied. Choose another desk.")}const old=mine.exists()?mine.data():{};const payload={userId:uid,displayName:(currentUser.displayName||currentUser.email||"Aspirant").slice(0,80),photoUrl:currentUser.photoURL||"",targetExam:"Kharidar",equippedBadge:"badge_aspirant",roomId,seatIndex:selectedDesk,subjectTag:"सामान्य ज्ञान (GK)",sessionGoal:"",status:"paused",timerDurationMin:25,sessionEndsAtMs:0,todayFocusMinutes:0,active:true,cheersCount:Number(old.cheersCount||0),lastCheerEmoji:old.lastCheerEmoji||"",lastCheerByUid:old.lastCheerByUid||"",posX:deskX,posZ:deskZ,rotY:Math.PI,animState:"sit",avatarPreset:old.avatarPreset||"",deskEquipPreset:old.deskEquipPreset||"",emote:"",emoteAtMs:0,pomodoroStartedAtMs:claimMs,lastHeartbeatAt:serverTimestamp(),createdAt:old.createdAt||serverTimestamp(),updatedAt:serverTimestamp()};if(mine.exists())tx.update(myRef,payload);else tx.set(myRef,payload)});localSeated=true;hasLibraryPresence=true;avatar.position.set(deskX,0,deskZ);$("seat-caption").textContent="You are at desk #"+(selectedDesk+1);$("sit-button").classList.add("hidden");$("stand-button").classList.remove("hidden");renderDeskGrid()}catch(e){alert(e.message||"Could not claim this desk.");btn.disabled=false;btn.textContent="Try another desk"}};
+$("sit-button").onclick=async()=>{
+ if(!currentUser){$("login-open").click();return}
+ if(selectedDesk<0)return;
+ const btn=$("sit-button");btn.disabled=true;btn.textContent="Checking desk availability…";
+ let stage="checking active seats";
+ try{
+  const uid=currentUser.uid,myRef=doc(db,"library_seats",uid),claimMs=Date.now();
+  const row=Math.floor(selectedDesk/5),col=selectedDesk%5;
+  const deskX=(col-2)*2.25,deskZ=(row-1)*2.35+.83;
+  const activeSnap=await getDocs(query(collection(db,"library_seats"),where("active","==",true)));
+  const peerRefs=activeSnap.docs.filter(d=>d.id!==uid&&d.data().roomId===roomId).slice(0,40).map(d=>d.ref);
+  stage="claiming the selected desk";
+  await runTransaction(db,async tx=>{
+   const mine=await tx.get(myRef);
+   for(const peerRef of peerRefs){
+    const peer=await tx.get(peerRef);if(!peer.exists())continue;
+    const p=peer.data();if(p.roomId!==roomId||p.seatIndex<0)continue;
+    const hb=p.lastHeartbeatAt?.toMillis?.()||p.updatedAt?.toMillis?.()||0;
+    const fresh=claimMs-hb<((p.status==="focusing"||p.status==="break")?120000:90000);
+    if(fresh&&p.seatIndex===selectedDesk)throw new Error("Desk #"+(selectedDesk+1)+" is already occupied. Choose another desk.");
+   }
+   const old=mine.exists()?mine.data():{};
+   const common={
+    displayName:(currentUser.displayName||currentUser.email||"Aspirant").trim().slice(0,80)||"Aspirant",
+    photoUrl:(currentUser.photoURL||"").slice(0,500),targetExam:"Kharidar",equippedBadge:"badge_aspirant",
+    roomId,seatIndex:selectedDesk,subjectTag:"सामान्य ज्ञान (GK)",status:"paused",
+    sessionEndsAtMs:0,todayFocusMinutes:Math.max(0,Math.min(1440,Number(old.todayFocusMinutes)||0)),
+    posX:deskX,posZ:deskZ,rotY:Math.PI,animState:"sit",avatarPreset:old.avatarPreset||"",
+    deskEquipPreset:old.deskEquipPreset||"",emote:"",emoteAtMs:0,pomodoroStartedAtMs:claimMs,
+    active:true,lastHeartbeatAt:serverTimestamp(),updatedAt:serverTimestamp()
+   };
+   if(mine.exists()){
+    // Keep userId, createdAt and protected cheer fields untouched, matching Android.
+    tx.update(myRef,common);
+   }else{
+    tx.set(myRef,{userId:uid,...common,sessionGoal:"",timerDurationMin:25,cheersCount:0,
+     lastCheerEmoji:"",lastCheerByUid:"",createdAt:serverTimestamp()});
+   }
+  });
+  localSeated=true;hasLibraryPresence=true;avatar.position.set(deskX,0,deskZ);
+  $("seat-caption").textContent="You are at desk #"+(selectedDesk+1);
+  $("sit-button").classList.add("hidden");$("stand-button").classList.remove("hidden");renderDeskGrid();
+ }catch(e){
+  console.error("Desk claim failed at "+stage,e);
+  alert((e.message||"Could not claim this desk.")+(e.code?" ["+e.code+"]":""));
+  btn.disabled=false;btn.textContent="Try another desk";
+ }
+};
 $("stand-button").onclick=async()=>{if(!currentUser)return;try{await updateDoc(doc(db,"library_seats",currentUser.uid),{seatIndex:-1,status:"paused",sessionEndsAtMs:0,pomodoroStartedAtMs:0,posX:0,posZ:4.8,rotY:Math.PI,animState:"idle",emote:"",emoteAtMs:0,active:true,lastHeartbeatAt:serverTimestamp(),updatedAt:serverTimestamp()});localSeated=false;hasLibraryPresence=true;avatar.position.set(0,0,4.2);$("stand-button").classList.add("hidden");$("sit-button").classList.remove("hidden");$("sit-button").disabled=selectedDesk<0;$("sit-button").textContent=selectedDesk>=0?"Sit at desk #"+(selectedDesk+1):"Choose a desk first";$("seat-caption").textContent="Choose a desk to sit"}catch(e){alert(e.message||"Unable to stand up from this desk.")}};
 function nudge(dx,dz){if(localSeated)return;const nx=THREE.MathUtils.clamp(avatar.position.x+dx*.62,-5.3,5.3),nz=THREE.MathUtils.clamp(avatar.position.z-dz*.62,-4.1,4.1);avatar.position.set(nx,0,nz);avatar.rotation.y=dx<0?Math.PI/2:dx>0?-Math.PI/2:dz>0?0:Math.PI;controls.target.set(nx,.65,nz);if(currentUser&&hasLibraryPresence)updateDoc(doc(db,"library_seats",currentUser.uid),{posX:nx,posZ:nz,rotY:avatar.rotation.y,animState:"walk",lastHeartbeatAt:serverTimestamp(),updatedAt:serverTimestamp()}).catch(e=>console.warn("Movement sync failed",e))}
 for(const [id,dx,dz] of [["move-up",0,1],["move-down",0,-1],["move-left",-1,0],["move-right",1,0]])$(id).addEventListener("click",()=>nudge(dx,dz));
