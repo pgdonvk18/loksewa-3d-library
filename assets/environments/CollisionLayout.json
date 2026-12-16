@@ -1,0 +1,1759 @@
+{
+  "units": "metres",
+  "blender_axes": "Z-up, +Y = furniture forward",
+  "gltf_axes": "Y-up; gltf(x,y,z) = blender(x, z, -y)",
+  "note": "Boxes only. Rotation is about the vertical axis. Col_Chair_* have ignore_when_occupied=true.",
+  "colliders": [
+    {
+      "name": "Col_Bookshelf_01",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -7.3333,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -7.3333,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_02",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -6.0,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -6.0,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_03",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -4.6667,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -4.6667,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_04",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -3.3333,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -3.3333,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_05",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -2.0,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -2.0,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_06",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -0.6667,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -0.6667,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_07",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        0.6667,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        0.6667,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_08",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        2.0,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        2.0,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_09",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        3.3333,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        3.3333,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_10",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        4.6667,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        4.6667,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_11",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        6.0,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        6.0,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_12",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        7.3333,
+        5.8,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.3333,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        7.3333,
+        2.1,
+        -5.8
+      ],
+      "size_gltf_local_xyz": [
+        1.3333,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_13",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -7.8,
+        0.35,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.5,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 90.0,
+      "center_gltf": [
+        -7.8,
+        2.1,
+        -0.35
+      ],
+      "size_gltf_local_xyz": [
+        1.5,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 90.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_14",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -7.8,
+        1.85,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.5,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 90.0,
+      "center_gltf": [
+        -7.8,
+        2.1,
+        -1.85
+      ],
+      "size_gltf_local_xyz": [
+        1.5,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 90.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_15",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -7.8,
+        3.35,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.5,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 90.0,
+      "center_gltf": [
+        -7.8,
+        2.1,
+        -3.35
+      ],
+      "size_gltf_local_xyz": [
+        1.5,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 90.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Bookshelf_16",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -7.8,
+        4.85,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        1.5,
+        0.4,
+        4.2
+      ],
+      "rotation_z_deg": 90.0,
+      "center_gltf": [
+        -7.8,
+        2.1,
+        -4.85
+      ],
+      "size_gltf_local_xyz": [
+        1.5,
+        4.2,
+        0.4
+      ],
+      "rotation_y_deg": 90.0,
+      "kind": "bookshelf"
+    },
+    {
+      "name": "Col_Library_Ladder",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        2.4,
+        5.3,
+        1.7
+      ],
+      "size_blender_local_xyz": [
+        0.6,
+        0.35,
+        3.4
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        2.4,
+        1.7,
+        -5.3
+      ],
+      "size_gltf_local_xyz": [
+        0.6,
+        3.4,
+        0.35
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "ladder"
+    },
+    {
+      "name": "Col_Desk_01",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -5.4,
+        3.3,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -5.4,
+        0.385,
+        -3.3
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_01",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -5.4,
+        2.52,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -5.4,
+        0.45,
+        -2.52
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_02",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -3.1,
+        3.3,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -3.1,
+        0.385,
+        -3.3
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_02",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -3.1,
+        2.52,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -3.1,
+        0.45,
+        -2.52
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_03",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -0.8,
+        3.3,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -0.8,
+        0.385,
+        -3.3
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_03",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -0.8,
+        2.52,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -0.8,
+        0.45,
+        -2.52
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_04",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        1.5,
+        3.3,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        1.5,
+        0.385,
+        -3.3
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_04",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        1.5,
+        2.52,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        1.5,
+        0.45,
+        -2.52
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_05",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        3.8,
+        3.3,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        3.8,
+        0.385,
+        -3.3
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_05",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        3.8,
+        2.52,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        3.8,
+        0.45,
+        -2.52
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_06",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -5.4,
+        0.8,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -5.4,
+        0.385,
+        -0.8
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_06",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -5.4,
+        0.02,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -5.4,
+        0.45,
+        -0.02
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_07",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -3.1,
+        0.8,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -3.1,
+        0.385,
+        -0.8
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_07",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -3.1,
+        0.02,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -3.1,
+        0.45,
+        -0.02
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_08",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -0.8,
+        0.8,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -0.8,
+        0.385,
+        -0.8
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_08",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -0.8,
+        0.02,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -0.8,
+        0.45,
+        -0.02
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_09",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        1.5,
+        0.8,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        1.5,
+        0.385,
+        -0.8
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_09",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        1.5,
+        0.02,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        1.5,
+        0.45,
+        -0.02
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_10",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        3.8,
+        0.8,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        3.8,
+        0.385,
+        -0.8
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_10",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        3.8,
+        0.02,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        3.8,
+        0.45,
+        -0.02
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_11",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -5.4,
+        -1.7,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -5.4,
+        0.385,
+        1.7
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_11",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -5.4,
+        -2.48,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -5.4,
+        0.45,
+        2.48
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_12",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -3.1,
+        -1.7,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -3.1,
+        0.385,
+        1.7
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_12",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -3.1,
+        -2.48,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -3.1,
+        0.45,
+        2.48
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_13",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -0.8,
+        -1.7,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -0.8,
+        0.385,
+        1.7
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_13",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -0.8,
+        -2.48,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -0.8,
+        0.45,
+        2.48
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_14",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        1.5,
+        -1.7,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        1.5,
+        0.385,
+        1.7
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_14",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        1.5,
+        -2.48,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        1.5,
+        0.45,
+        2.48
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Desk_15",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        3.8,
+        -1.7,
+        0.385
+      ],
+      "size_blender_local_xyz": [
+        1.4,
+        0.7,
+        0.77
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        3.8,
+        0.385,
+        1.7
+      ],
+      "size_gltf_local_xyz": [
+        1.4,
+        0.77,
+        0.7
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "desk"
+    },
+    {
+      "name": "Col_Chair_15",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        3.8,
+        -2.48,
+        0.45
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        0.9
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        3.8,
+        0.45,
+        2.48
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        0.9,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "chair",
+      "ignore_when_occupied": true
+    },
+    {
+      "name": "Col_Sofa_01",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        5.6,
+        -3.2,
+        0.43
+      ],
+      "size_blender_local_xyz": [
+        0.95,
+        2.1,
+        0.85
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        5.6,
+        0.43,
+        3.2
+      ],
+      "size_gltf_local_xyz": [
+        0.95,
+        0.85,
+        2.1
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "sofa"
+    },
+    {
+      "name": "Col_Armchair_01",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        6.7,
+        -1.7,
+        0.4
+      ],
+      "size_blender_local_xyz": [
+        0.85,
+        0.85,
+        0.8
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        6.7,
+        0.4,
+        1.7
+      ],
+      "size_gltf_local_xyz": [
+        0.85,
+        0.8,
+        0.85
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "armchair"
+    },
+    {
+      "name": "Col_Armchair_02",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        6.7,
+        -4.7,
+        0.4
+      ],
+      "size_blender_local_xyz": [
+        0.85,
+        0.85,
+        0.8
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        6.7,
+        0.4,
+        4.7
+      ],
+      "size_gltf_local_xyz": [
+        0.85,
+        0.8,
+        0.85
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "armchair"
+    },
+    {
+      "name": "Col_Coffee_Table_01",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        6.4,
+        -3.2,
+        0.21
+      ],
+      "size_blender_local_xyz": [
+        1.1,
+        0.6,
+        0.42
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        6.4,
+        0.21,
+        3.2
+      ],
+      "size_gltf_local_xyz": [
+        1.1,
+        0.42,
+        0.6
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "table"
+    },
+    {
+      "name": "Col_Plant_01",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        7.45,
+        5.2,
+        0.5
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        7.45,
+        0.5,
+        -5.2
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "plant"
+    },
+    {
+      "name": "Col_Plant_02",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -7.2,
+        -5.3,
+        0.5
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -7.2,
+        0.5,
+        5.3
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "plant"
+    },
+    {
+      "name": "Col_Plant_03",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        7.6,
+        -5.5,
+        0.5
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        7.6,
+        0.5,
+        5.5
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "plant"
+    },
+    {
+      "name": "Col_Plant_04",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        -7.3,
+        -1.2,
+        0.5
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -7.3,
+        0.5,
+        1.2
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "plant"
+    },
+    {
+      "name": "Col_Plant_05",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        6.0,
+        5.1,
+        0.5
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        6.0,
+        0.5,
+        -5.1
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "plant"
+    },
+    {
+      "name": "Col_Plant_06",
+      "collection": "Collision_Furniture",
+      "shape": "box",
+      "center_blender": [
+        1.0,
+        -5.5,
+        0.5
+      ],
+      "size_blender_local_xyz": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        1.0,
+        0.5,
+        5.5
+      ],
+      "size_gltf_local_xyz": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "plant"
+    },
+    {
+      "name": "Col_Wall_North",
+      "collection": "Collision_Walls",
+      "shape": "box",
+      "center_blender": [
+        0,
+        6.15,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        16.6,
+        0.3,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        0,
+        2.1,
+        -6.15
+      ],
+      "size_gltf_local_xyz": [
+        16.6,
+        4.2,
+        0.3
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "wall"
+    },
+    {
+      "name": "Col_Wall_South",
+      "collection": "Collision_Walls",
+      "shape": "box",
+      "center_blender": [
+        0,
+        -6.15,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        16.6,
+        0.3,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        0,
+        2.1,
+        6.15
+      ],
+      "size_gltf_local_xyz": [
+        16.6,
+        4.2,
+        0.3
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "wall"
+    },
+    {
+      "name": "Col_Wall_West",
+      "collection": "Collision_Walls",
+      "shape": "box",
+      "center_blender": [
+        -8.15,
+        0,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        0.3,
+        12.6,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        -8.15,
+        2.1,
+        0
+      ],
+      "size_gltf_local_xyz": [
+        0.3,
+        4.2,
+        12.6
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "wall"
+    },
+    {
+      "name": "Col_Wall_East",
+      "collection": "Collision_Walls",
+      "shape": "box",
+      "center_blender": [
+        8.15,
+        0,
+        2.1
+      ],
+      "size_blender_local_xyz": [
+        0.3,
+        12.6,
+        4.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        8.15,
+        2.1,
+        0
+      ],
+      "size_gltf_local_xyz": [
+        0.3,
+        4.2,
+        12.6
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "wall"
+    },
+    {
+      "name": "Col_Floor",
+      "collection": "Collision_Walls",
+      "shape": "box",
+      "center_blender": [
+        0,
+        0,
+        -0.1
+      ],
+      "size_blender_local_xyz": [
+        16.6,
+        12.6,
+        0.2
+      ],
+      "rotation_z_deg": 0.0,
+      "center_gltf": [
+        0,
+        -0.1,
+        0
+      ],
+      "size_gltf_local_xyz": [
+        16.6,
+        0.2,
+        12.6
+      ],
+      "rotation_y_deg": 0.0,
+      "kind": "floor"
+    }
+  ]
+}
