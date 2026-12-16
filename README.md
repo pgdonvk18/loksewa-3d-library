@@ -8,9 +8,9 @@ A browser companion to the existing LoksewaQuest Android app. The website is bei
 - Browser-rendered Three.js study hall with 15 desk/cubicle positions, bookshelves, windows, desk lamps and warm lighting.
 - Two hall choices matching the current Android `LibraryCatalog`: `kharidar_hall` and `luxury_university_library`.
 - Orbit camera, zoom and touch-friendly directional camera controls.
-- Desk selection UI and occupancy display.
+- Live desk occupancy display, atomic Firestore desk claiming, stand-up, local avatar movement and 25-second presence heartbeat.
 - Firebase Authentication uses the same Firebase project as the Android app.
-- Read-only live presence from the existing Firestore `library_seats` collection (active seats only).
+- Live presence from the existing Firestore `library_seats` collection (active seats only), including seat freshness checks.
 
 ### Study Hub
 - Loads the same Supabase tables as Android: `study_exams`, `study_papers`, `study_sections`, `study_topics`, and `study_questions`.
@@ -38,7 +38,7 @@ Not yet connected:
 - Atomic Firestore desk claiming, movement/heartbeat writes, stand-up and disconnect cleanup.
 - Full remote avatar rendering and 12-state animation blending.
 - Friends, room overflow, chat/invites, cheers/emotes and social leaderboards.
-- Server-verified Pomodoro start/completion, XP/coin awards, daily missions, achievements, furniture shop and inventory.
+- Daily missions, achievements, furniture shop and inventory.
 - Cloud-synced bookmarks, completed-topic progress and reading position.
 - The Android app's bundled Kharidar fallback syllabus catalog (web currently loads remote Supabase content).
 - Background audio, notification handling and mobile app lifecycle behaviours.
